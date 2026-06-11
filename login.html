@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boop AI - تسجيل الدخول</title>
+    <link rel="icon" type="image/png" href="boop1.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <!-- Firebase SDK v10 (Compat Mode) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+    <link rel="icon" type="image/png" href="assets/boop1.png">
+</head>
+<body style="display: flex; justify-content: center; align-items: center;">
+
+    <div class="background-container">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <div class="glass-card login-box">
+        <div class="boop-hero-logo" style="font-size: 65px; margin-bottom: 5px;">Boop<span>.</span></div>
+        <p class="tagline">مستقبلك المطور يبدأ بلمسة ذكاء واحدة.</p>
+        
+        <button class="google-login-btn" id="login-button">
+            <img src="https://www.gstatic.com/firebasejs/ui/2.0.0/images/auth/google.svg" alt="Google">
+            <span>تسجيل الدخول بحساب جوجل</span>
+        </button>
+    </div>
+
+    <script>
+        // تكوين مشروع Firebase الخاص بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyAWHp-8DPqmcNqGb6kzF1IVr9ObrgEUC8E",
+            authDomain: "boop-63ea9.firebaseapp.com",
+            projectId: "boop-63ea9",
+            storageBucket: "boop-63ea9.firebasestorage.app",
+            messagingSenderId: "438241846510",
+            appId: "1:438241846510:web:402f49fc8c7f118c3fbfff",
+            measurementId: "G-QQTDTDH48E"
+        };
+        firebase.initializeApp(firebaseConfig);
+
+        const loginBtn = document.getElementById('login-button');
+        
+        loginBtn.addEventListener('click', () => {
+            const provider = new firebase.auth.GoogleAuthProvider();
+            firebase.auth().signInWithPopup(provider).then(() => {
+                window.location.href = "index.html";
+            }).catch(err => {
+                console.error(err);
+                alert("حدث خطأ أثناء تسجيل الدخول: " + err.message);
+            });
+        });
+
+        // إذا كان المستخدم مسجلاً بالفعل، انقله فوراً للمنصة
+        firebase.auth().onAuthStateChanged(user => {
+            if (user) window.location.href = "index.html";
+        });
+    </script>
+</body>
+</html>

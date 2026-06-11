@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Boop AI - الإعدادات والتحكم</title>
+    <link rel="icon" type="image/png" href="boop2.png">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght=400;600;700;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+</head>
+<body>
+
+    <div class="background-container">
+        <div class="blob blob-purple"></div>
+        <div class="blob blob-blue"></div>
+    </div>
+
+    <div class="settings-container">
+        <header class="settings-header">
+            <div>
+                <h1 class="boop-logo-text" style="font-size: 32px;">إعدادات المنصة</h1>
+                <p style="color: var(--text-secondary); font-size: 14px; margin-top: 4px;">إدارة حسابك الشخصي ووسائل التواصل السريع مع المطور</p>
+            </div>
+            <button class="back-btn" onclick="window.location.href='index.html'">
+                <i class="fa-solid fa-arrow-left"></i> العودة للمحادثة
+            </button>
+        </header>
+
+        <div class="settings-card glass-card">
+            <h3><i class="fa-solid fa-user-gear"></i> حسابك الشخصي</h3>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4 id="user-display-name">جاري تحميل الاسم...</h4>
+                    <p id="user-display-email">جاري تحميل البريد الإلكتروني...</p>
+                </div>
+                <div style="text-align: left;">
+                    <img id="settings-user-img" src="boop.png" style="width: 55px; height: 55px; border-radius: 50%; border: 2px solid #8b5cf6; object-fit: cover; vertical-align: middle;">
+                </div>
+            </div>
+        </div>
+
+        <div class="settings-card glass-card">
+            <h3><i class="fa-solid fa-sliders"></i> خيارات التجربة الشخصية</h3>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4>تفعيل الردود السريعة الفورية</h4>
+                    <p>تحسين سرعة تدفق النصوص المباشرة من نموذج الذكاء الاصطناعي الخاص بك.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4>تنبيهات النظام والتحديثات</h4>
+                    <p>استلام إشعارات بداخل المنصة عند صدور ميزات أو نماذج برمجية جديدة.</p>
+                </div>
+                <label class="switch">
+                    <input type="checkbox" checked>
+                    <span class="slider"></span>
+                </label>
+            </div>
+        </div>
+
+        <div class="social-section-wrapper" style="margin-top: 25px;">
+            <h3 style="color: var(--text-primary); font-size: 18px; margin-bottom: 15px; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-share-nodes" style="color: #8b5cf6;"></i> وسائل التواصل الحديثة
+            </h3>
+            
+            <div class="social-cards-container" style="display: flex; gap: 15px; flex-wrap: wrap;">
+                
+                <a href="https://www.facebook.com/share/1ePP9uoALC/" target="_blank" class="social-card-item" style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 25px 15px; text-align: center; text-decoration: none; transition: all 0.3s; display: block;">
+                    <i class="fa-brands fa-facebook" style="font-size: 36px; color: #3b82f6; display: block; margin-bottom: 10px;"></i>
+                    <span style="color: var(--text-primary); font-weight: 600; font-size: 15px; display: block;">Facebook</span>
+                </a>
+
+                <a href="https://wa.me/201107774566" target="_blank" class="social-card-item" style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 25px 15px; text-align: center; text-decoration: none; transition: all 0.3s; display: block;">
+                    <i class="fa-brands fa-whatsapp" style="font-size: 36px; color: #22c55e; display: block; margin-bottom: 10px;"></i>
+                    <span style="color: var(--text-primary); font-weight: 600; font-size: 15px; display: block;">WhatsApp</span>
+                </a>
+
+                <a href="https://github.com/adhammahmoudsaeed1-collab" target="_blank" class="social-card-item" style="flex: 1; min-width: 140px; background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.05); border-radius: 12px; padding: 25px 15px; text-align: center; text-decoration: none; transition: all 0.3s; display: block;">
+                    <i class="fa-brands fa-github" style="font-size: 36px; color: #ffffff; display: block; margin-bottom: 10px;"></i>
+                    <span style="color: var(--text-primary); font-weight: 600; font-size: 15px; display: block;">GitHub</span>
+                </a>
+
+            </div>
+            <p style="color: var(--text-secondary); font-size: 12px; text-align: center; margin-top: 12px; opacity: 0.8;">روابط تفاعلية في صفحة الإعدادات وفي كارت المطور للوصول السريع.</p>
+        </div>
+
+        <div class="settings-card glass-card" style="margin-top: 25px;">
+            <div class="setting-row">
+                <div class="setting-info">
+                    <h4>حالة اتصال الحساب الحالية</h4>
+                    <p id="auth-status-text">جاري التحقق من جلسة العمل الآمنة...</p>
+                </div>
+                <button class="back-btn" id="logout-btn" style="background: rgba(244,63,94,0.1); border-color: rgba(244,63,94,0.2); color: #f43f5e; padding: 6px 14px; font-size: 13.5px;">
+                    تسجيل الخروج
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // إعدادات Firebase الخاصة بك
+        const firebaseConfig = {
+            apiKey: "AIzaSyAWHp-8DPqmcNqGb6kzF1IVr9ObrgEUC8E",
+            authDomain: "boop-63ea9.firebaseapp.com",
+            projectId: "boop-63ea9",
+            storageBucket: "boop-63ea9.firebasestorage.app",
+            messagingSenderId: "438241846510",
+            appId: "1:438241846510:web:402f49fc8c7f118c3fbfff",
+            measurementId: "G-QQTDTDH48E"
+        };
+        firebase.initializeApp(firebaseConfig);
+
+        // مراقبة حالة جلسة المستخدم الفعلي
+        firebase.auth().onAuthStateChanged(user => {
+            if (!user) {
+                window.location.href = "login.html";
+            } else {
+                document.getElementById('user-display-name').innerText = user.displayName || "مستخدم Boop المميز";
+                document.getElementById('user-display-email').innerText = user.email || "لا يوجد بريد إلكتروني مرتبط";
+                document.getElementById('settings-user-img').src = user.photoURL || 'boop.png';
+                document.getElementById('auth-status-text').innerText = "متصل بشكل آمن ومحمي عبر نظام التشفير.";
+            }
+        });
+
+        // تسجيل الخروج
+        document.getElementById('logout-btn').addEventListener('click', () => {
+            firebase.auth().signOut().then(() => {
+                window.location.href = "login.html";
+            });
+        });
+    </script>
+</body>
+</html>
